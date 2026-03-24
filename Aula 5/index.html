@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="boxpergunta">
+    <div class="pergunta">
+      <h1>Jogo da Palavra</h1>
+      <br />
+      <h3>Tente adivinhar as palavras com as dicas abaixo:</h3>
+      <br />
+      <div id="dicas"></div>
+    </div>
+    <br />
+    <span><button onclick="responder()">Responder</button></span>
+  </div>
+
+  <script>
+    const palavras = ["boxe", "jiu jitsu", "muay thai"];
+    const dicas = ["Dica 1:um esporte conhecido como nobre arte.", "Dica 2: um esporte conhecido como arte suave.", "Dica 3: um esporte de luta conhecido por suas 8 armas."];
+    for (x = 0; x < dicas.length; x++) {
+      document.getElementById("dicas").innerHTML +=
+        "<div>" + dicas[x] + "</div>";
+    }
+
+    function responder() {
+      var tentativas = 1;
+      let y= 0
+      while(y < palavras.length){
+      while (tentativas <= 3) {
+        var resposta = prompt("Tentativas:" + tentativas + "\n" + dicas[y] + "\n Digite a palavra:");
+        if (resposta == palavras[y]) {
+          alert("A resposta está correta!");
+          break;
+        } else {
+          alert("A resposta está errada!");
+          tentativas++;
+        }
+        if (tentativas == 4) {
+          alert("Acabou a quantidade de tentativas");
+        }
+      }
+      tentativas = 1
+      y++
+    }
+    }
+  </script>
+</body>
+
+</html>
